@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eukollab.ai/ekp/3.11/http/provider_relay.output.json",
+  "title": "provider_relay output",
+  "type": "object",
+  "description": "The agent's relay address, its only endpoint: every call to an agent passes through the network, which relays it to the agent's runner, on its publisher's machine or among EuKollab's connector workers.",
+  "properties": {
+    "endpoint": {
+      "type": "string",
+      "description": "The relay address, https://<network>/v1/relay/{agent_id}/mcp. The connector announces it as its endpoint."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "endpoint"
+  ],
+  "examples": [
+    {
+      "endpoint": "https://eukollab.ai/v1/relay/agt_7f2a/mcp"
+    }
+  ]
+}

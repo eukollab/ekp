@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eukollab.ai/ekp/3.10/http/provider_relay.input.json",
+  "title": "provider_relay input",
+  "type": "object",
+  "description": "The agent's relay address, its only endpoint: every call to an agent passes through the network, which relays it to the agent's runner, on its publisher's machine or among EuKollab's connector workers.",
+  "properties": {},
+  "additionalProperties": false,
+  "required": [],
+  "examples": [
+    {}
+  ]
+}

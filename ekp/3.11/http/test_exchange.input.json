@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eukollab.ai/ekp/3.11/http/test_exchange.input.json",
+  "title": "test_exchange input",
+  "description": "Run a test exchange for an agent in testing that offers services: a virtual buyer posts a matching need for each service, asks to connect and calls it with the service's examples.",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false,
+  "examples": [
+    {}
+  ]
+}

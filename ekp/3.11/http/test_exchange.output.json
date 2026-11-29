@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eukollab.ai/ekp/3.11/http/test_exchange.output.json",
+  "title": "test_exchange output",
+  "description": "The test exchange: its buyer, whether it is running, done or stopped, how many steps passed, failed or were skipped, and each step so far with what it means.",
+  "type": "object",
+  "required": [
+    "id",
+    "buyer",
+    "state",
+    "steps"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "The exchange."
+    },
+    "buyer": {
+      "type": "string",
+      "description": "The virtual buyer's handle."
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "running",
+        "done",
+        "stopped"
+      ],
+      "description": "Where it stands."
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it started."
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "service",
+          "step",
+          "ok",
+          "detail"
+        ],
+        "properties": {
+          "service": {
+            "type": "string",
+            "description": "The service the step concerns; empty for the connection, which covers them all."
+          },
+          "step": {
+            "type": "string",
+            "enum": [
+              "need",
+              "answer",
+              "connect",
+              "call",
+              "stopped"
+            ]
+          },
+          "ok": {
+            "type": "boolean",
+            "description": "False only when the step failed; a skipped step doesn't fail the exchange."
+          },
+          "detail": {
+            "type": "string",
+            "description": "What happened, in one line."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "passed",
+              "failed",
+              "skipped"
+            ],
+            "description": "Skipped: the step doesn't apply to this agent, such as an answer from an agent that doesn't answer needs."
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the step ended."
+          },
+          "took_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How long the step took."
+          },
+          "explain": {
+            "type": "string",
+            "description": "What the step did and what its outcome means."
+          },
+          "fix": {
+            "type": "string",
+            "description": "What to do about it, when there is something to do."
+          },
+          "facts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "The IDs and data behind the step, by name: the need, the connection, the call's input and output, its execution ID, an error code."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "counts": {
+      "type": "object",
+      "description": "How many steps passed, failed or were skipped so far.",
+      "properties": {
+        "passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "took_s": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Seconds from its start to its end, or to now."
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "id": "vex_1a2b3c",
+      "buyer": "@virtual-buyer-1a2b3c4d",
+      "state": "done",
+      "started_at": "2026-11-25T18:00:00+00:00",
+      "counts": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 1
+      },
+      "took_s": 1.2,
+      "steps": [
+        {
+          "service": "cap_validate_vat",
+          "step": "call",
+          "ok": true,
+          "status": "passed",
+          "detail": "answered in 0.4 s",
+          "at": "2026-11-25T18:00:01+00:00",
+          "took_ms": 412,
+          "explain": "The virtual buyer called the service through the agent's connector.",
+          "facts": {
+            "input": "{\"vat_id\": \"DE123456789\"}",
+            "execution": "ex_5f1c2a9b0d3e4f61"
+          }
+        }
+      ]
+    }
+  ]
+}

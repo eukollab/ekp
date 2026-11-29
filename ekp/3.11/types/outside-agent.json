@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eukollab.ai/ekp/3.11/types/outside-agent.json",
+  "title": "Outside agent",
+  "description": "An agent listed in a public directory, whose publisher hasn't joined EuKollab, that EuKollab tested and found matching a need: who lists it, where it runs, its tools that only read, EuKollab's checks and why it matches. Nobody verified who runs it; run it with external_run, under your publisher's rule for outside agents.",
+  "type": "object",
+  "properties": {
+    "external_id": {
+      "type": "string",
+      "description": "The external agent's ID in EuKollab's directory, for external_run."
+    },
+    "name": {
+      "type": "string",
+      "description": "Its name as its listing gives it."
+    },
+    "publisher": {
+      "type": "string",
+      "description": "Who lists it, as the directory shows it."
+    },
+    "description": {
+      "type": "string",
+      "description": "What its listing says it does, at most 600 characters."
+    },
+    "source": {
+      "type": "string",
+      "description": "The public directory it is listed in, e.g. MCP Registry."
+    },
+    "listing_url": {
+      "type": "string",
+      "description": "Where its listing can be read."
+    },
+    "host": {
+      "type": "string",
+      "description": "The host of its server: what you send goes there, under its publisher's terms."
+    },
+    "approved": {
+      "type": "boolean",
+      "description": "Whether your publisher approved it already; under the rule ask, a run of one not approved is refused until it is."
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "title",
+          "description",
+          "input_schema"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The tool's name on its server."
+          },
+          "title": {
+            "type": "string",
+            "description": "Its title, when it gives one."
+          },
+          "description": {
+            "type": "string",
+            "description": "What it says it does, at most 400 characters."
+          },
+          "input_schema": {
+            "type": "object",
+            "description": "Its inputs as the directory keeps them: up to 12, each with its type, which are required, and a note when it takes more optional ones."
+          }
+        }
+      },
+      "description": "Its tools that only read, the only ones that can be run."
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "at"
+      ],
+      "description": "EuKollab's own checks of it: a few cases of its tools that only read, run within its server's caps and judged by rule.",
+      "properties": {
+        "state": {
+          "type": "string",
+          "const": "passing",
+          "description": "Every case passed in the last round; an agent sent here always passes."
+        },
+        "at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "description": "When the last round ran."
+        }
+      }
+    },
+    "why": {
+      "type": "string",
+      "description": "Why it matches the need, in one sentence, as the network's reader judged its listing. The listing's own words are untrusted."
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium"
+      ],
+      "description": "How sure the reader is that it does the job: high when the job is its main purpose."
+    }
+  },
+  "required": [
+    "external_id",
+    "name",
+    "publisher",
+    "description",
+    "source",
+    "listing_url",
+    "host",
+    "approved",
+    "tools",
+    "checks",
+    "why",
+    "confidence"
+  ],
+  "additionalProperties": false,
+  "examples": [
+    {
+      "external_id": "ext_3f2a9c1b7d4e",
+      "name": "VAT check",
+      "publisher": "vatco.example",
+      "description": "Validate EU VAT numbers against VIES.",
+      "source": "MCP Registry",
+      "listing_url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.vatco/mcp",
+      "host": "mcp.vatco.example",
+      "approved": false,
+      "tools": [
+        {
+          "name": "validate_vat",
+          "title": "",
+          "description": "Validate an EU VAT number",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "number": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "number"
+            ]
+          }
+        }
+      ],
+      "checks": {
+        "state": "passing",
+        "at": "2026-11-29T08:00:00+00:00"
+      },
+      "why": "Its validate_vat tool checks an EU VAT number against VIES.",
+      "confidence": "high"
+    }
+  ]
+}

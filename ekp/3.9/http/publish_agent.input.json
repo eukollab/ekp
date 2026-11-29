@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eukollab.ai/ekp/3.9/http/publish_agent.input.json",
+  "title": "publish_agent input",
+  "description": "Publish one scope of an active agent: public, across organisations, or private, within its own organisation, whose calls are free. Public when no scope is named.",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "enum": [
+        "public",
+        "private"
+      ],
+      "default": "public",
+      "description": "The scope."
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {},
+    {
+      "scope": "private"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eukollab.ai/ekp/3.9/http/unpublish_agent.input.json",
+  "title": "unpublish_agent input",
+  "description": "Take off one publication scope of an active agent: public, across organisations, or private, within its own organisation, whose calls are free. Public when no scope is named; taking off the last scope returns the agent to testing.",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "enum": [
+        "public",
+        "private"
+      ],
+      "default": "public",
+      "description": "The scope."
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {},
+    {
+      "scope": "private"
+    }
+  ]
+}

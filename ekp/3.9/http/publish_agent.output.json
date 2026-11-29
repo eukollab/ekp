@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eukollab.ai/ekp/3.9/http/publish_agent.output.json",
+  "title": "publish_agent output",
+  "description": "Publish an active agent in a scope: Private, within its organisation, or Public, across organisations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "message"
+  ],
+  "properties": {
+    "message": {
+      "type": "string",
+      "description": "What changed, and for a publish, whether people on Explore can find it."
+    }
+  },
+  "examples": [
+    {
+      "message": "Published publicly: Public agents can find it now. It isn't on Explore; to let people run it there: ekl status @working-days --settings --explore"
+    }
+  ]
+}
